@@ -26,10 +26,14 @@ def process_chat_message(user_id: str, data_in: dict, stream_callback=None):
     if not session_id:
         return {"error": "Missing session_id"}, 400
 
+    owner_id = int(user_id)
     chat_session = db.session.get(ChatSession, session_id)
+    if chat_session and chat_session.user_id != owner_id:
+        return {"error": "Chat session not found"}, 404
+
     if not chat_session:
         title_preview = user_text[:30] if user_text else "Image Shared"
-        chat_session = ChatSession(id=session_id, user_id=user_id, title=title_preview)
+        chat_session = ChatSession(id=session_id, user_id=owner_id, title=title_preview)
         db.session.add(chat_session)
         db.session.flush()
 
@@ -184,7 +188,7 @@ def handle_chat():
 @chat_bp.route('/chat/history', methods=['GET'])
 @jwt_required()
 def get_chat_history():
-    user_id = get_jwt_identity()
+    user_id = int(get_jwt_identity())
     sessions = ChatSession.query.filter_by(user_id=user_id).order_by(ChatSession.created_at.desc()).all()
 
     result = []
@@ -197,7 +201,7 @@ def get_chat_history():
 @chat_bp.post("/chat/extract-events")
 @jwt_required()
 def extract_events():
-    current_user_id = get_jwt_identity()
+    current_user_id = int(get_jwt_identity())
     data_in = request.json
     image_b64 = data_in.get("image")
 

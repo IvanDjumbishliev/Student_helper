@@ -10,7 +10,7 @@ scores_bp = Blueprint('scores', __name__)
 @scores_bp.route('/save-score', methods=['POST'])
 @jwt_required()
 def save_score():
-    user_id = get_jwt_identity()
+    user_id = int(get_jwt_identity())
     data = request.json
 
     subject = data.get('subject')
@@ -32,7 +32,7 @@ def save_score():
 @scores_bp.route('/recent-scores', methods=['GET'])
 @jwt_required()
 def get_user_stats():
-    user_id = get_jwt_identity()
+    user_id = int(get_jwt_identity())
 
     stats = db.session.query(
         func.count(Score.id).label('total_tests'),

@@ -11,7 +11,7 @@ schoolwork_bp = Blueprint('schoolwork', __name__)
 @schoolwork_bp.route('/chat/analyze-schoolwork', methods=['POST'])
 @jwt_required()
 def analyze_schoolwork():
-    user_id = get_jwt_identity()
+    user_id = int(get_jwt_identity())
     data = request.json
 
     work_type = data.get('type')
@@ -136,7 +136,7 @@ def analyze_schoolwork():
 @schoolwork_bp.route('/schoolwork/recents', methods=['GET'])
 @jwt_required()
 def get_recent_schoolwork():
-    user_id = get_jwt_identity()
+    user_id = int(get_jwt_identity())
     recents = SchoolworkAnalysis.query.filter_by(user_id=user_id).order_by(
         SchoolworkAnalysis.created_at.desc()
     ).limit(10).all()
