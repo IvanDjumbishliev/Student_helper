@@ -362,7 +362,7 @@ export default function CalendarScreen() {
             </View>
             <Text style={styles.popupSubtitle}>
               Сигурни ли сте, че искате да изтриете:{"\n"}
-              <Text style={{ fontWeight: 'bold', color: '#333' }}>"{pendingDeleteEvent?.description}"</Text>?
+              <Text style={{ fontWeight: 'bold', color: '#333' }}>&quot;{pendingDeleteEvent?.description}&quot;</Text>?
             </Text>
 
             <View style={{ flexDirection: 'row', gap: 15, marginTop: 10 }}>

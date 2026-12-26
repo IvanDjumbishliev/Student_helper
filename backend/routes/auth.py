@@ -48,7 +48,7 @@ def login():
 @auth_bp.get("/auth/myInfo")
 @jwt_required()
 def get_current_user():
-    user_id = get_jwt_identity()
+    user_id = int(get_jwt_identity())
     user = db.session.get(User, user_id)
 
     if not user:
@@ -60,7 +60,7 @@ def get_current_user():
 @auth_bp.post("/auth/update_profile_pic")
 @jwt_required()
 def update_profile_pic():
-    user_id = get_jwt_identity()
+    user_id = int(get_jwt_identity())
     user = db.session.get(User, user_id)
     if not user:
         return {"message": "User not found"}, 404
@@ -83,7 +83,7 @@ def change_password():
     if not isinstance(new_password, str):
         return {"message": "Invalid password"}, 400
 
-    user_id = get_jwt_identity()
+    user_id = int(get_jwt_identity())
     user = db.session.get(User, user_id)
 
     if not user:

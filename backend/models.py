@@ -30,7 +30,9 @@ class ChatSession(db.Model):
     user_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)
     title = db.Column(db.String(100))
     created_at = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc))
-    messages = db.relationship('ChatMessage', backref='session', lazy=True, cascade="all, delete-orphan")
+    messages = db.relationship(
+        'ChatMessage', backref='session', order_by='ChatMessage.id', cascade="all, delete-orphan"
+    )
 
 
 class ChatMessage(db.Model):

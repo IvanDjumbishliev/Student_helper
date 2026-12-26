@@ -27,9 +27,7 @@ jobs:
           cache: npm
           cache-dependency-path: studentHelper/package-lock.json
       - run: npm ci
-      - name: Lint (advisory)
-        # Existing react/no-unescaped-entities errors in calendar.tsx.
-        continue-on-error: true
+      - name: Lint
         run: npm run lint
       - name: Type check
         run: npm exec -- tsc --noEmit

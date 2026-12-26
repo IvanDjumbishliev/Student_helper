@@ -1,4 +1,5 @@
 import os
+import sys
 import unittest
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
@@ -35,6 +36,9 @@ class TestEmbedding(EmbeddingFunction):
 class BackendIntegrationTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        if {"app", "extensions"}.intersection(sys.modules):
+            raise RuntimeError("Run integration tests in a fresh Python process.")
+
         url = make_url(os.environ["TEST_DATABASE_URL"])
         if url.drivername != "postgresql+psycopg":
             raise ValueError("TEST_DATABASE_URL must use postgresql+psycopg")
